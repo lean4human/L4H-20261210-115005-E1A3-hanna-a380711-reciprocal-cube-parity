@@ -24,6 +24,30 @@
           "value": "这条猜想用显式二项式系数表示一个递归数列的奇偶性。该数列由含逐系数绝对值运算的非线性形式幂级数方程定义。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the equation gives a(0)=1 and the binomial quotient is −1, giving equal residues modulo two. At positive indices 3n−1≥2, so the denominator stays nonzero.",
+        "correspondence": {
+          "conclusion": "The target establishes a solution and, for every solution and natural index, integer witnesses for the coefficient and quotient that are congruent modulo two.",
+          "correspondence": "The entry presents the series determined by its generating equation. Over rational series that equation determines each coefficient from lower degrees because of the leading X. The pinned source also proves uniqueness at line 178. The frozen universal clause covers precisely the coefficients of that series once existence is established.",
+          "definitions": "PowerSeries ℚ models the rational formal series, absSeries takes absolute values coefficientwise, and Ring.choose with integer top argument followed by rational division forms the stated quotient.",
+          "hypotheses": "A must satisfy the defining equation. Its constant coefficient one follows from that equation. Natural indices encode n≥0, and the congruence is over integral representatives of both displayed operands.",
+          "reviewer": "site-review-aHOBDnsPk1vcaVvw2-6qZEsxwW131n5kD-cpVa3mF54",
+          "scope": "This registration covers the first COMMENTS conjecture and the defining data needed for it. The second COMMENTS conjecture concerns Fibbinary support at positive indices, and subsequent COMMENTS make distinct analytic assertions.",
+          "source_statement": "OEIS A380711 COMMENTS first conjecture compares a(n) to binomial(3n−1,n)/(3n−1) modulo 2 for every n≥0. The heading and FORMULA (1) specify A, and OFFSET starts at zero."
+        },
+        "dependencies": "The target imports Mathlib for PowerSeries, Ring.choose and integer congruence. The separate proof wrapper imports TrureTuring’s result at the pinned revision and unfolds the matching definitions.",
+        "domains": "A and its inverse cube are rational formal series. The indices are natural numbers, the binomial upper argument and witnesses are integers, and division is in the rationals.",
+        "evidence": {
+          "audit_sha256": "e7de7c559a7d0b3d906ca12b61d33fc00100619d0c240c68fdcfaa1a65b5df1f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0048284d40516dc6c56883e2731f1a7f04697bd104a5a9bd59317ab5172b6a05"
+        },
+        "nonvacuity": "The first conjunct requires a witness before the universal conclusion is used. The displayed OEIS series starts at one, and the pinned result supplies a series satisfying the exact equation.",
+        "preparer": "site-publication-8e64aa3b7404962605b7ee283ca92387479b36cc",
+        "reviewer": "site-review-aHOBDnsPk1vcaVvw2-6qZEsxwW131n5kD-cpVa3mF54",
+        "source_sha256": "880f27401391321f26271c590d07ae52fbe079ad70016f78fe89e81302e4c8a0",
+        "target_digest": "928f54eb58cdf969d8e0de4ff0f0c5b3afa95b437e73735bb815487f1bd38df2"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "8e64aa3b7404962605b7ee283ca92387479b36cc",
         "sha256": "880f27401391321f26271c590d07ae52fbe079ad70016f78fe89e81302e4c8a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "928f54eb58cdf969d8e0de4ff0f0c5b3afa95b437e73735bb815487f1bd38df2"
     }
   }
