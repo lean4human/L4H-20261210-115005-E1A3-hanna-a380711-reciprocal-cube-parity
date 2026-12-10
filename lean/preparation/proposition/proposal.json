@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there exists a formal power series $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Q}[[x]]$ satisfying",
+      "id": "series-existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, isGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)=1+xA(x)\\operatorname{abs}\\!\\bigl((A(x)^3)^{-1}\\bigr).",
+      "id": "generating-equation",
+      "lean_fragment": "let isGF : PowerSeries ℚ → Prop := fun A => A = 1 + X * A * absSeries ((A ^ 3)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{abs}\\bigl(\\sum_{j\\ge 0}b_jx^j\\bigr)=\\sum_{j\\ge 0}|b_j|x^j$.",
+      "id": "coefficientwise-absolute-value",
+      "lean_fragment": "let absSeries : PowerSeries ℚ → PowerSeries ℚ := fun F => mk fun n => |coeff n F|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation forces $A(0)=1$, so the reciprocal is taken in $\\mathbb{Q}[[x]]$.",
+      "id": "unit-normalization",
+      "lean_fragment": "A = 1 + X * A * absSeries ((A ^ 3)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The binomial coefficient is generalized to integer upper arguments and the quotient is formed in $\\mathbb{Q}$. In particular, at $n=0$ the quotient is $\\binom{-1}{0}/(-1)=-1$.",
+      "id": "generalized-binomial-quotient",
+      "lean_fragment": "let quotient : ℕ → ℚ := fun n =>\n    (Ring.choose (3 * (n : ℤ) - 1) n : ℚ) / (3 * (n : ℚ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every such $A$ and every $n\\ge 0$, both $a(n)$ and $\\binom{3n-1}{n}/(3n-1)$ are integers and",
+      "id": "universal-integrality",
+      "lean_fragment": "∀ A : PowerSeries ℚ, isGF A → ∀ n : ℕ,\n      ∃ m z : ℤ, coeff n A = (m : ℚ) ∧ quotient n = (z : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv\\frac{\\binom{3n-1}{n}}{3n-1}\\pmod{2}.",
+      "id": "modulo-two",
+      "lean_fragment": "m ≡ z [ZMOD 2]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8e64aa3b7404962605b7ee283ca92387479b36cc",
+  "reading": {
+    "en": {
+      "contribution": "The target requires a rational formal solution and asserts integrality and parity at every nonnegative index of every solution of the defining equation.",
+      "credit": "Paul D. Hanna posed the first conjecture in OEIS A380711. The entry credits Hanna on 18 February 2025. TrureTuring supplied the pinned Lean proof of the formal claim.",
+      "motivation": "The coefficientwise absolute value makes the generating equation nonlinear. Hanna’s conjecture predicts the parity of every coefficient by a generalized binomial quotient.",
+      "statement": "Show that there exists a formal power series $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Q}[[x]]$ satisfying\n$$\nA(x)=1+xA(x)\\operatorname{abs}\\!\\bigl((A(x)^3)^{-1}\\bigr).\n$$\nProve that for every such $A$ and every $n\\ge 0$, both $a(n)$ and $\\binom{3n-1}{n}/(3n-1)$ are integers and\n$$\na(n)\\equiv\\frac{\\binom{3n-1}{n}}{3n-1}\\pmod{2}.\n$$",
+      "title": "Hanna’s binomial quotient parity conjecture (OEIS A380711)"
+    },
+    "zh": {
+      "contribution": "冻结目标要求生成方程在有理形式幂级数中有解，并对每个解及每个非负下标证明两边整数性和模二同余。",
+      "credit": "OEIS A380711 的第一条猜想归于 Paul D. Hanna，条目署名日期为 2025 年 2 月 18 日。TrureTuring 在固定提交中证明了对应的完整 Lean 命题。",
+      "motivation": "逐系数绝对值使生成方程成为非线性的。Hanna 的第一条猜想预言，每一项系数的奇偶性都由一个广义二项式商给出。",
+      "statement": "证明存在形式幂级数 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Q}[[x]]$，满足\n$$\nA(x)=1+xA(x)\\operatorname{abs}\\!\\bigl((A(x)^3)^{-1}\\bigr).\n$$\n证明对每个这样的 $A$ 及每个 $n\\ge 0$，$a(n)$ 和 $\\binom{3n-1}{n}/(3n-1)$ 都是整数，并且\n$$\na(n)\\equiv\\frac{\\binom{3n-1}{n}}{3n-1}\\pmod{2}.\n$$",
+      "title": "Hanna 的二项式商模 2 同余猜想（OEIS A380711）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115005-E1A3-hanna-a380711-reciprocal-cube-parity",
+  "review_scope": {
+    "boundary_cases": "At zero the equation gives a(0)=1 and the binomial quotient is −1, giving equal residues modulo two. At positive indices 3n−1≥2, so the denominator stays nonzero.",
+    "correspondence": {
+      "conclusion": "The target establishes a solution and, for every solution and natural index, integer witnesses for the coefficient and quotient that are congruent modulo two.",
+      "correspondence": "The entry presents the series determined by its generating equation. Over rational series that equation determines each coefficient from lower degrees because of the leading X. The pinned source also proves uniqueness at line 178. The frozen universal clause covers precisely the coefficients of that series once existence is established.",
+      "definitions": "PowerSeries ℚ models the rational formal series, absSeries takes absolute values coefficientwise, and Ring.choose with integer top argument followed by rational division forms the stated quotient.",
+      "hypotheses": "A must satisfy the defining equation. Its constant coefficient one follows from that equation. Natural indices encode n≥0, and the congruence is over integral representatives of both displayed operands.",
+      "reviewer": "site-review-aHOBDnsPk1vcaVvw2-6qZEsxwW131n5kD-cpVa3mF54",
+      "scope": "This registration covers the first COMMENTS conjecture and the defining data needed for it. The second COMMENTS conjecture concerns Fibbinary support at positive indices, and subsequent COMMENTS make distinct analytic assertions.",
+      "source_statement": "OEIS A380711 COMMENTS first conjecture compares a(n) to binomial(3n−1,n)/(3n−1) modulo 2 for every n≥0. The heading and FORMULA (1) specify A, and OFFSET starts at zero."
+    },
+    "dependencies": "The target imports Mathlib for PowerSeries, Ring.choose and integer congruence. The separate proof wrapper imports TrureTuring’s result at the pinned revision and unfolds the matching definitions.",
+    "domains": "A and its inverse cube are rational formal series. The indices are natural numbers, the binomial upper argument and witnesses are integers, and division is in the rationals.",
+    "nonvacuity": "The first conjunct requires a witness before the universal conclusion is used. The displayed OEIS series starts at one, and the pinned result supplies a series satisfying the exact equation.",
+    "preparer": "site-publication-8e64aa3b7404962605b7ee283ca92387479b36cc",
+    "reviewer": "site-review-aHOBDnsPk1vcaVvw2-6qZEsxwW131n5kD-cpVa3mF54",
+    "source_sha256": "880f27401391321f26271c590d07ae52fbe079ad70016f78fe89e81302e4c8a0",
+    "target_digest": "928f54eb58cdf969d8e0de4ff0f0c5b3afa95b437e73735bb815487f1bd38df2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A380711, COMMENTS, first conjecture. “Conjecture: a(n) == binomial(3*n-1,n)/(3*n-1) (mod 2) for n >= 0.” The generating equation is FORMULA (1), and OFFSET is 0,3.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A380711. TrureTuring proved the full congruence for all nonnegative indices and formalized existence and both integrality clauses in D5.S1.Recurrence.Algebraic.HannaAbsoluteCubicCongruence.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "8e64aa3b7404962605b7ee283ca92387479b36cc",
+    "sha256": "880f27401391321f26271c590d07ae52fbe079ad70016f78fe89e81302e4c8a0"
+  },
+  "source_digest": "880f27401391321f26271c590d07ae52fbe079ad70016f78fe89e81302e4c8a0",
+  "sources": {
+    "README.md": {
+      "sha256": "880f27401391321f26271c590d07ae52fbe079ad70016f78fe89e81302e4c8a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  let absSeries : PowerSeries ℚ → PowerSeries ℚ := fun F => mk fun n => |coeff n F|\n  let isGF : PowerSeries ℚ → Prop := fun A => A = 1 + X * A * absSeries ((A ^ 3)⁻¹)\n  let quotient : ℕ → ℚ := fun n =>\n    (Ring.choose (3 * (n : ℤ) - 1) n : ℚ) / (3 * (n : ℚ) - 1)\n  (∃ A : PowerSeries ℚ, isGF A) ∧\n    ∀ A : PowerSeries ℚ, isGF A → ∀ n : ℕ,\n      ∃ m z : ℤ, coeff n A = (m : ℚ) ∧ quotient n = (z : ℚ) ∧ m ≡ z [ZMOD 2]\n",
+    "state": "preparing",
+    "target_digest": "928f54eb58cdf969d8e0de4ff0f0c5b3afa95b437e73735bb815487f1bd38df2"
+  },
+  "target_id": "proposition"
+}

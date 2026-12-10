@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the right-hand term with X vanishes, so the solution has constant coefficient one as in the entry.",
+      "clause": "series-existence",
+      "conclusion": "The target must exhibit a rational formal series satisfying the equation in OEIS A380711 FORMULA (1).",
+      "definitions": "PowerSeries ℚ is the type of formal series with rational coefficients. The isGF predicate encodes the defining equation of the entry.",
+      "dependencies": "The existence clause uses only the rational formal series type and isGF. The pinned upstream result supplies its witness in lines 236–245.",
+      "hypotheses": "Existence is unconditional. The generating equation is the property required of the witness and imposes its constant coefficient.",
+      "nonvacuity": "Existence is an explicit proof obligation and guarantees that the universal implication about coefficients has a witness.",
+      "quantifiers": "The first conjunct binds at least one rational formal power series A before the separate universal coefficient claim.",
+      "scope_and_credit": "OEIS A380711 introduces the series and lists its coefficients. Explicit existence is part of the frozen formalization of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The X factor makes the constant term of the nonlinear summand zero regardless of its remaining coefficients.",
+      "clause": "generating-equation",
+      "conclusion": "The predicate preserves the factor xA(x), the exponent three, the order of inverse and absolute value, and the constant summand one.",
+      "definitions": "X represents the formal indeterminate. The inverse of the third power is taken before applying coefficientwise absolute value.",
+      "dependencies": "The definition uses PowerSeries.X, formal multiplication and inversion, and the local absSeries operation.",
+      "hypotheses": "The identity is an equality of rational formal power series. Its degree-zero equation makes the reciprocal well-defined as a unit inverse.",
+      "nonvacuity": "The existence conjunct requires an actual solution of this exact generating equation, and the source shows its initial coefficients.",
+      "quantifiers": "The generating predicate applies to the existential witness and to each A in the universal clause.",
+      "scope_and_credit": "The equation is Hanna’s A380711 entry heading and FORMULA (1). Its examples give initial series coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural index includes the constant coefficient. For a solution A the inverse cube has constant coefficient one and its absolute value stays one.",
+      "clause": "coefficientwise-absolute-value",
+      "conclusion": "Each coefficient of the formal inverse cube is replaced by its absolute value before multiplying by X and A.",
+      "definitions": "PowerSeries.mk assigns the coefficient of degree n the rational absolute value of coeff n F, with every exponent preserved.",
+      "dependencies": "The expression uses the coefficient accessor and constructor of PowerSeries together with the rational absolute value supplied by Mathlib.",
+      "hypotheses": "Coefficientwise absolute value is defined on all rational formal series. Here the input is the inverse cube in the generating predicate.",
+      "nonvacuity": "The source example changes negative reciprocal coefficients to their positive magnitudes and retains constant coefficient one.",
+      "quantifiers": "The definition accepts any rational formal series F and specifies its output independently at every natural coefficient index.",
+      "scope_and_credit": "Hanna’s A380711 EXAMPLE shows the intended coefficientwise operation in the displayed reciprocal and absolute reciprocal series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero equation is exactly 1 on the right. It also gives a(0)=1 for the parity check at n=0.",
+      "clause": "unit-normalization",
+      "conclusion": "The equation gives A(0)=1, so (A(x)^3) has constant coefficient one and an inverse in the rational formal series ring.",
+      "definitions": "For a formal series, A(0) is coeff 0 A. A formal series over the rationals with constant coefficient one is a unit.",
+      "dependencies": "This uses the constant coefficient homomorphism, the zero constant term of X, and the unit criterion for formal series over ℚ.",
+      "hypotheses": "The sole premise for normalization is the generating equation. Its summand multiplied by X has zero constant coefficient.",
+      "nonvacuity": "The initial value is recorded in the source example and is a consequence of isGF for the required existence witness.",
+      "quantifiers": "The constant-term normalization follows for every rational formal series satisfying isGF, including the existence witness.",
+      "scope_and_credit": "The frozen assumption explains the meaning of the reciprocal in Hanna’s equation as a direct consequence of that equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the generalized binomial coefficient is 1, the denominator is −1, and the resulting quotient is −1.",
+      "clause": "generalized-binomial-quotient",
+      "conclusion": "The quotient is computed in ℚ and subsequently required to have an integer representative by the universal clause.",
+      "definitions": "Ring.choose takes the integer upper argument 3n−1 and natural lower argument n, then its value is cast to the rationals for division by 3n−1.",
+      "dependencies": "The formula uses Mathlib Ring.choose with integer top argument, rational casts, and rational division.",
+      "hypotheses": "For every allowed n the rational denominator is nonzero. It is −1 at zero and at least 2 at positive indices.",
+      "nonvacuity": "The same quotient occurs at index zero of the witness series and for each positive index without a division-by-zero case.",
+      "quantifiers": "The quotient is a rational value at every natural index with the lower binomial index equal to n.",
+      "scope_and_credit": "Hanna gives the quotient and includes zero. The frozen README and pinned declaration spell out the generalized binomial convention that this requires.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the witnesses are 1 for coeff 0 A and −1 for quotient 0. The binding also covers every positive index.",
+      "clause": "universal-integrality",
+      "conclusion": "The two equalities assert integrality of both operands, and their witnesses are the same integers compared in the congruence.",
+      "definitions": "The source coefficient a(n) is coeff n A. Its representative m and the quotient representative z are cast into ℚ for the two equalities.",
+      "dependencies": "This clause uses isGF, PowerSeries.coeff, the generalized rational quotient, and the embedding of integers in the rationals.",
+      "hypotheses": "The only premise on A is the generating equation. The natural index imposes n≥0, including zero, with no assumption of either integrality.",
+      "nonvacuity": "The separate existence conjunct supplies a series and makes these integer-witness obligations apply at every natural index.",
+      "quantifiers": "For every rational series A satisfying isGF and every natural n, there exist two integer witnesses m and z for that pair.",
+      "scope_and_credit": "The integrality clauses make the integer meaning of Hanna’s congruence explicit. The pinned solution proves them for all solutions of the defining equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the two values are 1 and −1. Their difference is 2, so their residues modulo 2 agree.",
+      "clause": "modulo-two",
+      "conclusion": "The comparison of m and z proves the positive parity assertion in the first COMMENTS conjecture at every allowed index.",
+      "definitions": "The Lean notation is integer congruence modulo 2, comparing the witnesses for the coefficient and the rational binomial quotient.",
+      "dependencies": "The clause follows the two rational equalities in the same existential scope and uses Int.ModEq at modulus two.",
+      "hypotheses": "The generating predicate is the premise and the witness equalities tie m and z to the two quantities in the source.",
+      "nonvacuity": "Existence supplies a solution and the universal statement supplies both integer operands of the congruence at every index.",
+      "quantifiers": "The congruence follows for every rational solution A and every natural index n under the same two integer witnesses.",
+      "scope_and_credit": "Paul D. Hanna posed this congruence in the first COMMENTS item. TrureTuring’s pinned result proves it, while Fibbinary support and the analytic assertions have separate source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0048284d40516dc6c56883e2731f1a7f04697bd104a5a9bd59317ab5172b6a05",
+  "repository": "lean4human/L4H-20261210-115005-E1A3-hanna-a380711-reciprocal-cube-parity",
+  "reviewer_operation": "site-review-aHOBDnsPk1vcaVvw2-6qZEsxwW131n5kD-cpVa3mF54",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first COMMENTS conjecture at line 200, OFFSET at line 184, the heading at line 131 and FORMULA (1) at lines 247–249 together specify the series and all indices of the congruence. EXAMPLE lines 287–299 identify absolute value as coefficientwise. The frozen README preserves these data and makes existence and the two integral operands proof obligations. The coefficient recursion closes the link between the entry’s named series and the universal isGF formulation, with uniqueness recorded in the pinned upstream file at line 178. The zero case uses the generalized binomial coefficient. The second conjecture at line 202 and the analytic assertions at lines 204–206 are separately documented.",
+  "source_digest": "880f27401391321f26271c590d07ae52fbe079ad70016f78fe89e81302e4c8a0",
+  "target_id": "proposition"
+}
